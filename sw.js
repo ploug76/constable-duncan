@@ -1,6 +1,6 @@
 /* auto-update: HTML/JS/CSS/JSON always revalidated with the server (no stale copies); cache is the offline fallback */
 const __NC=r=>{try{const u=new URL(r.url);return u.origin==location.origin&&(r.mode=='navigate'||/(\/|\.html?|\.m?js|\.css|\.json)$/.test(u.pathname))?{cache:'no-cache'}:{}}catch(e){return {}}};
-const CACHE='constable-duncan-v11';
+const CACHE='constable-duncan-v12';
 const FILES=['./','index.html','style.css?v=3','js/game.js?v=10','manifest.json','icon-192.png','fonts/lilita.woff2','art/cover.webp','art/face.webp','art/emblem.png','art/street_day.webp','art/street_dusk.webp','art/house.webp','art/square.webp','art/park.webp'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).catch(()=>{}))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k.startsWith('constable-duncan-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
